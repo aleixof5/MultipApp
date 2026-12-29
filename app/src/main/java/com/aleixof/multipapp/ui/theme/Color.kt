@@ -12,3 +12,5 @@ val Pink40 = Color(0xFF7D5260)
 
 val SelectedCard = Color(0xFF444657)
 val UnselectedCard = Color(0xFF111328)
+
+val AppBackground = Color(0xFF320780)

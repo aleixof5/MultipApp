@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.sp
 import com.aleixof.multipapp.ui.theme.SelectedCard
 import com.aleixof.multipapp.ui.theme.UnselectedCard
 
+// Displays two selectable gender cards.
+// The selection state is managed by the parent composable.
 @Preview
 @Composable
 fun GenderSelector(
@@ -36,24 +38,31 @@ fun GenderSelector(
             .padding(16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        // Both cards use the same weight to share the available width equally.
         GenderCard(
             Modifier.weight(1f),
             gender = "Hombre",
             symbol = "♂",
             isSelected = isMaleSelected,
+            // Notifies the parent that male has been selected.
             onClick = { onGenderSelected(true) }
         )
         GenderCard(
             Modifier.weight(1f),
             gender = "Mujer",
             symbol = "♀",
+            // Inverts the selection state to keep only one card selected.
             isSelected = !isMaleSelected,
+            // Notifies the parent that female has been selected.
             onClick = { onGenderSelected(false) }
         )
     }
 
 }
 
+
+// Reusable UI component that represents a selectable gender card.
+// Its appearance and behavior are controlled through parameters.
 @Preview
 @Composable
 fun GenderCard(
@@ -64,6 +73,7 @@ fun GenderCard(
     onClick: () -> Unit = {}
 ) {
 
+    // Determines the background color based on the selection state.
     val containerColor = if (isSelected) {
         SelectedCard
     } else {
@@ -73,12 +83,14 @@ fun GenderCard(
     Card(
         modifier = modifier
             .height(160.dp)
+            // Delegates the click event to the parent composable.
             .clickable { onClick() },
         colors = CardDefaults.cardColors(
             containerColor = containerColor,
             contentColor = Color.White
         )
     ) {
+        // Centers the symbol and gender label inside the card.
         Column(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
