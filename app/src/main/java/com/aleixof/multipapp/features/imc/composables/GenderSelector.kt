@@ -1,6 +1,5 @@
 package com.aleixof.multipapp.features.imc.composables
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
@@ -20,8 +20,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.aleixof.multipapp.ui.theme.SelectedCard
-import com.aleixof.multipapp.ui.theme.UnselectedCard
+import com.aleixof.multipapp.ui.theme.BackgroundComponent
+import com.aleixof.multipapp.ui.theme.BackgroundComponentSelected
+import com.aleixof.multipapp.ui.theme.SecondaryText
 
 // Displays two selectable gender cards.
 // The selection state is managed by the parent composable.
@@ -38,7 +39,8 @@ fun GenderSelector(
             .padding(16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Both cards use the same weight to share the available width equally.
+        // Both cards use the same weight
+        // to share the available width equally.
         GenderCard(
             Modifier.weight(1f),
             gender = "Hombre",
@@ -75,20 +77,21 @@ fun GenderCard(
 
     // Determines the background color based on the selection state.
     val containerColor = if (isSelected) {
-        SelectedCard
+        BackgroundComponentSelected
     } else {
-        UnselectedCard
+        BackgroundComponent
     }
 
     Card(
         modifier = modifier
-            .height(160.dp)
+            .height(150.dp)
             // Delegates the click event to the parent composable.
             .clickable { onClick() },
         colors = CardDefaults.cardColors(
             containerColor = containerColor,
             contentColor = Color.White
-        )
+        ),
+        shape = RoundedCornerShape(16.dp)
     ) {
         // Centers the symbol and gender label inside the card.
         Column(
@@ -96,8 +99,8 @@ fun GenderCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text(symbol, fontSize = 64.sp, fontWeight = FontWeight.ExtraBold)
-            Text(gender, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(symbol, fontSize = 64.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+            Text(gender, fontSize = 18.sp, fontWeight = FontWeight.Medium, color = SecondaryText)
         }
     }
 }

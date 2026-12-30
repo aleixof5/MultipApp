@@ -15,13 +15,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+// Main menu that provides access to the different application features.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MenuScreen(onImcSelected: () -> Unit) {
 
+    // Scaffold provides the basic screen structure,
+    // including the top app bar and content area.
     Scaffold(Modifier.fillMaxSize(), topBar = {
         TopAppBar(title = { Text("AleixOF App") })
     }) { paddingValues ->
+
+        // Applies Scaffold padding to prevent content
+        // from overlapping the top app bar.
         Column(
             Modifier
                 .fillMaxSize()
@@ -29,12 +35,15 @@ fun MenuScreen(onImcSelected: () -> Unit) {
                 .padding(paddingValues),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+
+            // Delegates navigation to the parent through a callback.
             Button(onClick = { onImcSelected() }) {
                 Text("IMC CALCULATOR")
             }
 
             Spacer(Modifier.height(24.dp))
 
+            // TODO: Implement navigation to the next application feature.
             Button(onClick = {}) {
                 Text("IMC CALCULATOR")
             }
