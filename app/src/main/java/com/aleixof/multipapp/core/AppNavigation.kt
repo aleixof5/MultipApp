@@ -7,6 +7,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.aleixof.multipapp.features.MenuScreen
 import com.aleixof.multipapp.features.imc.ImcResultScreen
 import com.aleixof.multipapp.features.imc.ImcScreen
+import com.aleixof.multipapp.features.settings.SettingsScreen
 
 @Composable
 fun AppNavigation() {
@@ -20,7 +21,8 @@ fun AppNavigation() {
         // Defines the main menu destination.
         entry<Menu> {
             // Navigates to the IMC screen by adding it to the back stack.
-            MenuScreen(onImcSelected = { backStack.add(IMC) })
+            MenuScreen(onImcSelected = { backStack.add(IMC) }, onSettingsSelected = { backStack.add(Settings)
+            })
         }
 
         // Defines the IMC calculator destination.
@@ -40,6 +42,10 @@ fun AppNavigation() {
         // and passes it to the result screen.
         entry<IMCResult> { data ->
             ImcResultScreen(data.result, onBackSelected = { backStack.removeLastOrNull() })
+        }
+
+        entry<Settings> {
+            SettingsScreen(onBackSelected = { backStack.removeLastOrNull() } )
         }
     })
 }

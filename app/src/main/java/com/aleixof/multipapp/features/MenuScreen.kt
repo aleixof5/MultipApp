@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 // Main menu that provides access to the different application features.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MenuScreen(onImcSelected: () -> Unit) {
+fun MenuScreen(onImcSelected: () -> Unit, onSettingsSelected: () -> Unit) {
 
     // Scaffold provides the basic screen structure,
     // including the top app bar and content area.
@@ -43,9 +43,9 @@ fun MenuScreen(onImcSelected: () -> Unit) {
 
             Spacer(Modifier.height(24.dp))
 
-            // TODO: Implement navigation to the next application feature.
-            Button(onClick = {}) {
-                Text("IMC CALCULATOR")
+
+            Button(onClick = { onSettingsSelected() }) {
+                Text("SETTINGS")
             }
         }
     }

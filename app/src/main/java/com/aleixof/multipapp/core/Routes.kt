@@ -18,3 +18,6 @@ data object IMC: NavKey
 // Result destination that receives the calculated BMI value.
 @Serializable
 data class IMCResult(val result: Float): NavKey
+
+@Serializable
+data object Settings: NavKey
